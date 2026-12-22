@@ -4,7 +4,11 @@ All notable changes to Laravel SaaS Kit are documented in this file.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
 Existing sites: copy the changed template files, run the three new `2026_12_23_*` migrations, restart the queue workers, and add the `checkout.session.async_payment_succeeded` event to the Stripe webhook endpoint.
+
+Not verified for this release: the new migrations on MySQL and MariaDB, and the billing changes against the live Stripe API (the tests use mocks). Try both on a staging site before upgrading production.
 
 ### Security
 
