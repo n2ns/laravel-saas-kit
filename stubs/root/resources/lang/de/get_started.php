@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'title' => 'Mit SaaS Kit starten',
+    'title' => 'Mit Laravel SaaS Kit starten',
     'subtitle' => 'Wähle den Weg, der zu dem passt, was du suchst.',
 
     'paths' => [

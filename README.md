@@ -1,4 +1,4 @@
-# SaaS Kit
+# Laravel SaaS Kit
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/n2ns/laravel-saas-kit.svg)](https://packagist.org/packages/n2ns/laravel-saas-kit)
 [![Total Downloads](https://img.shields.io/packagist/dt/n2ns/laravel-saas-kit.svg)](https://packagist.org/packages/n2ns/laravel-saas-kit)
@@ -9,7 +9,7 @@
 
 Launch a complete SaaS or product website on Laravel 12 in minutes.
 
-SaaS Kit installs a ready-to-run product site into a fresh Laravel 12 app: marketing pages, product catalog and pricing, Google sign-in, Stripe billing, a blog, an admin panel, and visitor analytics. You get the full source code, so you can change anything to fit your product.
+Laravel SaaS Kit installs a ready-to-run product site into a fresh Laravel 12 app: marketing pages, product catalog and pricing, Google sign-in, Stripe billing, a blog, an admin panel, and visitor analytics. You get the full source code, so you can change anything to fit your product.
 
 ## What You Get
 
@@ -75,7 +75,7 @@ If you want AI assistants to draft and publish blog posts for your site, conside
 
 ## License
 
-SaaS Kit is open-source software licensed under the [Apache-2.0 license](LICENSE).
+Laravel SaaS Kit is open-source software licensed under the [Apache-2.0 license](LICENSE).
 
 ---
 

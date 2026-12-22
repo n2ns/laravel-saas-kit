@@ -18,7 +18,7 @@ if [[ ! -d "$template_path" ]]; then
 fi
 
 if [[ ! -d "$stub_path" ]]; then
-    echo "SaaS Kit stub path does not exist: $stub_path" >&2
+    echo "Laravel SaaS Kit stub path does not exist: $stub_path" >&2
     exit 2
 fi
 

@@ -8,7 +8,7 @@
  */
 
 return [
-    'title' => 'Kontakt - SaaS Kit',
+    'title' => 'Kontakt - Laravel SaaS Kit',
     'hero_title' => 'Kontaktieren Sie Uns',
     'hero_subtitle' => 'Wir freuen uns von Ihnen zu hören. Nehmen Sie Kontakt mit unserem Team auf.',
     'send_message' => 'Nachricht Senden',

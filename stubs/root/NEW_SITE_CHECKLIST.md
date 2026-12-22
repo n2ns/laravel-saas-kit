@@ -94,7 +94,7 @@ MAIL_MAILER=
 
 ## 3. Brand and Public Copy
 
-Replace visible starter identity ("SaaS Kit" and starter copy):
+Replace visible starter identity ("Laravel SaaS Kit" and starter copy):
 
 - `resources/lang/*/messages.php`
 - `resources/lang/*/about.php`

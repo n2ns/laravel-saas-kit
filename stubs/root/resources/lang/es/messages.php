@@ -18,14 +18,14 @@ return [
 
     // Meta
     'meta' => [
-        'description' => 'SaaS Kit es una plantilla Laravel para sitios de productos SaaS con autenticación, pagos, páginas de producto, blog, SEO y administración.',
+        'description' => 'Laravel SaaS Kit es una plantilla para sitios de productos SaaS con autenticación, pagos, páginas de producto, blog, SEO y administración.',
         'keywords' => 'SaaS, Laravel, sitio de producto, suscripciones, blog, catálogo de productos, SEO, panel de administración',
-        'title' => 'SaaS Kit - Plantilla Laravel para sitios de producto',
+        'title' => 'Laravel SaaS Kit - Plantilla para sitios de producto',
     ],
 
     // Home Page
     'home' => [
-        'title' => 'SaaS Kit - Plantilla Laravel para sitios de producto',
+        'title' => 'Laravel SaaS Kit - Plantilla para sitios de producto',
         'hero_title' => 'Lance un sitio SaaS enfocado',
         'hero_subtitle' => 'Una plantilla Laravel para páginas de producto, suscripciones, acceso de cuenta, blog, SEO y flujos de administración.',
         'hero_pricing_cta' => 'Ver precios',
@@ -78,7 +78,7 @@ return [
     // Blog
     'blog' => [
         'subtitle' => 'Actualizaciones de producto, guías y notas de la empresa.',
-        'meta_keywords' => 'SaaS Kit blog, actualizaciones de producto, guías, notas de empresa',
+        'meta_keywords' => 'Laravel SaaS Kit blog, actualizaciones de producto, guías, notas de empresa',
         'back_to_list' => 'Volver al Blog',
         'no_blog_posts' => 'Aún no hay entradas de blog. Mantente atento.',
         'author_tagline' => 'Notas del equipo del sitio.',

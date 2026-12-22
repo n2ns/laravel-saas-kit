@@ -1,6 +1,6 @@
 # API Google Authentication
 
-SaaS Kit supports two Google login paths:
+Laravel SaaS Kit supports two Google login paths:
 
 - Web login through Laravel Socialite at `/auth/google` (callback `/auth/google/callback`), plus Google One Tap at `POST /auth/google/one-tap`.
 - External-client API login through `POST /api/v1/auth/google`.
@@ -63,7 +63,7 @@ php artisan passport:ensure-social-client --create
 ```
 
 `--create` only creates a client when `PASSPORT_PASSWORD_CLIENT_ID` is empty. The
-client is named `SaaS Kit API Social Grant Client` and uses the `users` provider;
+client is named `Laravel SaaS Kit API Social Grant Client` and uses the `users` provider;
 you can change these with `--name` and `--provider`. Copy the printed values
 into `.env`:
 

@@ -4,6 +4,10 @@ All notable changes to Laravel SaaS Kit are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- The product name is written "Laravel SaaS Kit" everywhere: README, documentation, command output, starter copy in all four locales, the badge, and the `.env.example` defaults for `APP_NAME` and `COMPANY_NAME`. Existing sites keep the names in their own `.env`.
+
 ## [0.2.2] - 2026-11-20
 
 ### Added

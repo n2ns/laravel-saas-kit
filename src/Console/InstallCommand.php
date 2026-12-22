@@ -13,7 +13,7 @@ class InstallCommand extends Command
     protected $signature = 'saas-kit:install
         {--force : Overwrite existing Laravel starter files}';
 
-    protected $description = 'Install the SaaS Kit template into the current Laravel application.';
+    protected $description = 'Install the Laravel SaaS Kit template into the current Laravel application.';
 
     /**
      * Files copied from the template are application files. Composer metadata is
@@ -34,7 +34,7 @@ class InstallCommand extends Command
         $source = realpath(__DIR__.'/../../stubs/root');
 
         if ($source === false) {
-            $this->error('SaaS Kit stubs were not found.');
+            $this->error('Laravel SaaS Kit stubs were not found.');
 
             return self::FAILURE;
         }
@@ -67,7 +67,7 @@ class InstallCommand extends Command
         $this->mergeComposerJson($source);
         $this->runComposerDumpAutoload();
 
-        $this->info('SaaS Kit files installed.');
+        $this->info('Laravel SaaS Kit files installed.');
         $this->line('Next steps:');
         $this->line('  1. Review .env.example and configure Google, Stripe, mail, storage, and app URLs.');
         $this->line('  2. In a brand-new app, run php artisan migrate:fresh --force.');

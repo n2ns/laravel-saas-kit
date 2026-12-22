@@ -18,14 +18,14 @@ return [
 
     // Meta
     'meta' => [
-        'description' => 'SaaS Kit ist eine Laravel-Vorlage für Produkt-Websites mit Anmeldung, Abrechnung, Produktseiten, Blog, SEO und Admin-Workflows.',
+        'description' => 'Laravel SaaS Kit ist eine Vorlage für Produkt-Websites mit Anmeldung, Abrechnung, Produktseiten, Blog, SEO und Admin-Workflows.',
         'keywords' => 'SaaS, Laravel, Produktseite, Abonnement, Blog, Produktkatalog, SEO, Admin-Dashboard',
-        'title' => 'SaaS Kit - Laravel Produktseiten-Vorlage',
+        'title' => 'Laravel SaaS Kit - Produktseiten-Vorlage',
     ],
 
     // Home Page
     'home' => [
-        'title' => 'SaaS Kit - Laravel Produktseiten-Vorlage',
+        'title' => 'Laravel SaaS Kit - Produktseiten-Vorlage',
         'hero_title' => 'Eine fokussierte SaaS-Produktseite starten',
         'hero_subtitle' => 'Eine Laravel-Vorlage für Produktseiten, Abonnements, Konto-Zugriff, Blog-Veröffentlichung, SEO und Admin-Workflows.',
         'hero_pricing_cta' => 'Preise ansehen',
@@ -78,7 +78,7 @@ return [
     // Blog
     'blog' => [
         'subtitle' => 'Produktupdates, Leitfäden und Unternehmensnotizen.',
-        'meta_keywords' => 'SaaS Kit Blog, Produktupdates, Leitfäden, Unternehmensnotizen',
+        'meta_keywords' => 'Laravel SaaS Kit Blog, Produktupdates, Leitfäden, Unternehmensnotizen',
         'back_to_list' => 'Zurück zum Blog',
         'no_blog_posts' => 'Noch keine Blogbeiträge gefunden. Bleiben Sie dran!',
         'author_tagline' => 'Notizen vom Website-Team.',

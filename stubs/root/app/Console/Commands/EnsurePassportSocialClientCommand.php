@@ -11,7 +11,7 @@ class EnsurePassportSocialClientCommand extends Command
 {
     protected $signature = 'passport:ensure-social-client
         {--create : Create a confidential Passport client when PASSPORT_PASSWORD_CLIENT_ID is not configured}
-        {--name=SaaS Kit API Social Grant Client : Name for the created Passport client}
+        {--name=Laravel SaaS Kit API Social Grant Client : Name for the created Passport client}
         {--provider=users : User provider for the created Passport client}';
 
     protected $description = 'Ensure the configured Passport API client can issue social grant tokens';
