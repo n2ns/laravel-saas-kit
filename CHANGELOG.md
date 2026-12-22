@@ -30,6 +30,7 @@ Existing sites: copy the changed template files, run the three new `2026_12_23_*
 ### Changed
 
 - The product name is written "Laravel SaaS Kit" everywhere: README, documentation, command output, starter copy in all four locales, the badge, and the `.env.example` defaults for `APP_NAME` and `COMPANY_NAME`. Existing sites keep the names in their own `.env`.
+- Update the template's npm packages: Vite 8.4, axios 1.22, Alpine.js 3.17.6, lucide 1.95, and concurrently 10.1.
 - Page visits are recorded after the response is sent and with fewer queries, and the home page loads its products once.
 - `scripts/deploy-production.sh` leaves the site in maintenance mode when a step fails, instead of bringing a partial release online. The next successful run brings the site back.
 - Template tests cover billing, bans, API tokens, analytics, and the product pages; package tests run the installer; CI also runs the template tests on PostgreSQL.

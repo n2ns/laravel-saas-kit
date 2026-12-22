@@ -11,16 +11,16 @@
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "alpinejs": "^3.17.5",
-    "axios": "^1.21.1",
-    "concurrently": "^10.0.7",
+    "alpinejs": "^3.17.6",
+    "axios": "^1.22.0",
+    "concurrently": "^10.1.0",
     "laravel-vite-plugin": "^3.2.1",
-    "lucide": "^1.77.0",
+    "lucide": "^1.95.0",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.3.8"
+    "vite": "^8.4.5"
   },
   "dependencies": {
-    "@alpinejs/collapse": "^3.17.5",
+    "@alpinejs/collapse": "^3.17.6",
     "@fortawesome/fontawesome-free": "^7.3.1"
   },
   "overrides": {

@@ -101,10 +101,10 @@ CI does not run `composer audit`, `scripts/check-template-sync.sh`, or `passport
 
 The package has been verified with:
 
-- Laravel framework 12.73.0 in the smoke app.
-- Filament 5.11.4.
-- Passport 13.12.0.
-- Cashier 16.11.0.
+- Laravel framework 12.78.0 in the smoke app.
+- Filament 5.12.7.
+- Passport 13.14.0.
+- Cashier 16.12.0.
 - PHP 8.5.4 locally; CI runs PHP 8.3.
 - SQLite and PostgreSQL 18: the installed template tests pass on both, and a `seed-data:export` / `database:restore-local` round trip on PostgreSQL restores identical rows. MySQL and MariaDB were not run in this verification.
 
