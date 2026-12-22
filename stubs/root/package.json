@@ -12,9 +12,9 @@
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "alpinejs": "^3.17.6",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "concurrently": "^10.1.0",
-    "laravel-vite-plugin": "^3.2.1",
+    "laravel-vite-plugin": "^3.2.2",
     "lucide": "^1.95.0",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.5"

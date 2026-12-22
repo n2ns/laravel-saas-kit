@@ -4,6 +4,14 @@ All notable changes to Laravel SaaS Kit are documented in this file.
 
 ## [Unreleased]
 
+### Security
+
+- Raised Composer dependencies to releases without known security advisories: Laravel 12.78, Filament 5.12.7, Cashier 16.12, Passport 13.14, and league/commonmark 2.11.1, with Symfony 7.4.27 and Guzzle 7.19.1 resolved through them. Existing sites: raise the same constraints in `composer.json`, run `composer update`, then `composer audit`.
+
+### Changed
+
+- Update the template's npm packages: axios 1.23 and laravel-vite-plugin 3.2.2.
+
 ## [0.3.0] - 2026-12-23
 
 Existing sites: copy the changed template files, run the three new `2026_12_23_*` migrations, restart the queue workers, and add the `checkout.session.async_payment_succeeded` event to the Stripe webhook endpoint.
