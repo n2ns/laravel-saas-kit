@@ -10,6 +10,12 @@
         "product-site"
     ],
     "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "N2NS Lab",
+            "homepage": "https://n2ns.com"
+        }
+    ],
     "funding": [
         {
             "type": "github",

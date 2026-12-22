@@ -79,4 +79,4 @@ SaaS Kit is open-source software licensed under the [Apache-2.0 license](LICENSE
 
 ---
 
-Built by [N2NS Lab](https://n2ns.com), an open-source lab for practical AI developer tools.
+Built by [N2NS Lab](https://n2ns.com).
