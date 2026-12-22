@@ -156,7 +156,9 @@
                             </div>
                             <div>
                                 <div class="section-label mb-1">{{ __('Next Step') }}</div>
-                                @if($primarySubscription->trial_ends_at && $primarySubscription->trial_ends_at->isFuture())
+                                @if($primaryPlan?->isLifetime())
+                                    <div class="text-sm text-emerald-300">{{ __('Lifetime') }}</div>
+                                @elseif($primarySubscription->trial_ends_at && $primarySubscription->trial_ends_at->isFuture())
                                     <div class="text-sm text-blue-300">{{ __('Trial ends :date', ['date' => $primarySubscription->trial_ends_at->format('M d, Y')]) }}</div>
                                 @elseif($primarySubscription->ends_at && $primarySubscription->ends_at->isFuture())
                                     <div class="text-sm text-amber-300">{{ __('Access ends :date', ['date' => $primarySubscription->ends_at->format('M d, Y')]) }}</div>

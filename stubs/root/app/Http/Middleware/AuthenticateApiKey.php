@@ -26,7 +26,7 @@ class AuthenticateApiKey
         // Plaintext comparison (key is stored in plaintext)
         $apiKey = ApiKey::with('user')->where('key', $apiKeyPlain)->first();
 
-        if (! $apiKey || ! $apiKey->isValid()) {
+        if (! $apiKey || ! $apiKey->isValid() || $apiKey->user?->isBanned()) {
             return response()->json(['message' => 'Invalid or revoked API Key'], 401);
         }
 

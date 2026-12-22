@@ -81,17 +81,28 @@ class ProductService
     public function getHomepageProducts(): array
     {
         $locale = app()->getLocale();
+        $cacheKey = "homepage_products.{$locale}";
+
+        // The header and the home page both need these products in one request.
+        if (request()->attributes->has($cacheKey)) {
+            return request()->attributes->get($cacheKey);
+        }
+
         $items = $this->catalogReader->homepageItems(locale: $locale);
 
         $items->load([
             'product.plans',
         ]);
 
-        return $items
+        $products = $items
             ->reject(fn (CatalogItem $item): bool => $this->catalogReader->primaryGroupCode($item) === 'concept_project')
             ->map(fn (CatalogItem $item): array => $this->formatCatalogItem($item, $locale))
             ->values()
             ->all();
+
+        request()->attributes->set($cacheKey, $products);
+
+        return $products;
     }
 
     /**

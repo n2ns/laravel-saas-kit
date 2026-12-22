@@ -4,9 +4,35 @@ All notable changes to Laravel SaaS Kit are documented in this file.
 
 ## [Unreleased]
 
+Existing sites: copy the changed template files, run the three new `2026_12_23_*` migrations, restart the queue workers, and add the `checkout.session.async_payment_succeeded` event to the Stripe webhook endpoint.
+
+### Security
+
+- Banning a user now also ends their web session, blocks Google sign-in on the web and the admin panel, and rejects their API keys. Before, only API logins and one-time login links checked the ban.
+- `POST /site-events` is limited to 120 requests per minute per IP.
+- The output of `seed-data:export` under `database/seeders/data` is ignored by git, and the command warns that it contains user data and secrets.
+
+### Fixed
+
+- Subscriptions read the billing period from the subscription item, where Stripe API 2025-03-31 and later report it. Choosing "cancel at period end" no longer ends access immediately, and period end dates are filled in.
+- Renewal invoices create orders with Stripe API 2025-03-31 and later.
+- `checkout.session.completed` is retried when Stripe or the database fails, instead of being marked as processed without an order.
+- Changing the plan in Stripe updates the local plan, and subscription events that arrive late no longer restore an older state.
+- Lifetime purchases grant access: they create a local subscription without an end date, so license checks, the token `plan` claim, and the dashboard see them. A migration adds it for earlier purchases that were not refunded.
+- Fully discounted checkouts are fulfilled.
+- Checkouts with delayed payment methods, such as SEPA Direct Debit, are fulfilled when the payment succeeds.
+- Full refunds withdraw unused credits and cancel the subscription in Stripe as well, and refunds of subscription payments find their order through the Stripe invoice. A refund that arrives before its order exists creates the order first.
+- Order amounts use the correct minor unit for zero-decimal and three-decimal currencies.
+- Deleting a user or plan keeps its orders, and a payment gateway with orders cannot be deleted. Before, all three deleted the orders.
+- `/products` and `/get-started`, and the admin panel, work on PostgreSQL.
+- Access analytics count visits per country, match social and search referrers by domain (`microsoft.com` no longer counts as `t.co`), and count repeated visits on SQLite.
+
 ### Changed
 
 - The product name is written "Laravel SaaS Kit" everywhere: README, documentation, command output, starter copy in all four locales, the badge, and the `.env.example` defaults for `APP_NAME` and `COMPANY_NAME`. Existing sites keep the names in their own `.env`.
+- Page visits are recorded after the response is sent and with fewer queries, and the home page loads its products once.
+- `scripts/deploy-production.sh` leaves the site in maintenance mode when a step fails, instead of bringing a partial release online. The next successful run brings the site back.
+- Template tests cover billing, bans, API tokens, analytics, and the product pages; package tests run the installer; CI also runs the template tests on PostgreSQL.
 
 ## [0.2.2] - 2026-11-20
 

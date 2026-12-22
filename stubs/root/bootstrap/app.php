@@ -3,6 +3,7 @@
 use App\Http\Middleware\AuthenticateApiKey;
 use App\Http\Middleware\EnsureActiveApiSession;
 use App\Http\Middleware\EnsureAuthEpoch;
+use App\Http\Middleware\EnsureNotBanned;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\TrackSiteVisit;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -33,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->web(append: [
             SetLocale::class,
+            EnsureNotBanned::class,
             TrackSiteVisit::class,
         ]);
 

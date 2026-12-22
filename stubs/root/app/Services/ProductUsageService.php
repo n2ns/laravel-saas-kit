@@ -107,7 +107,7 @@ class ProductUsageService
 
         $daily = ProductUsageDaily::forClient($clientId)
             ->where('user_id', $user->id)
-            ->where('date', today())
+            ->where('date', today()->toDateString())
             ->first();
 
         if (! $daily) {

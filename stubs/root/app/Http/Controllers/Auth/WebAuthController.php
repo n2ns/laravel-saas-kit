@@ -83,6 +83,10 @@ class WebAuthController extends Controller
                 return $this->authService->authenticateUser($googleUser, 'google', 'web');
             });
 
+            if ($user->isBanned()) {
+                return redirect(localized_route('login'))->with('error', __('Your account has been suspended.'));
+            }
+
             // Establish Web Session
             Auth::login($user);
 
@@ -165,6 +169,10 @@ class WebAuthController extends Controller
 
             if (! $user) {
                 throw new Exception('Failed to create or find user.');
+            }
+
+            if ($user->isBanned()) {
+                return redirect(localized_route('login'))->with('error', __('Your account has been suspended.'));
             }
 
             Auth::login($user);

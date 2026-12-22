@@ -29,7 +29,7 @@ class User extends Authenticatable implements FilamentUser, OAuthenticatable
      */
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->isAdmin();
+        return $this->isAdmin() && ! $this->isBanned();
     }
 
     /**

@@ -33,6 +33,12 @@ class PaymentGateway extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        // Orders need their gateway to stay unique and refundable.
+        static::deleting(fn (PaymentGateway $gateway): ?bool => $gateway->orders()->exists() ? false : null);
+    }
+
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class, 'gateway_id');

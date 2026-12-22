@@ -66,6 +66,7 @@ class ExportSeedDataCommand extends Command
 
         $this->info('Seed data written to '.$path);
         $this->info('Exported '.count($manifestTables).' tables.');
+        $this->warn('The export contains user data and secrets (password hashes, API keys, OAuth clients). Do not commit or share it.');
 
         return self::SUCCESS;
     }

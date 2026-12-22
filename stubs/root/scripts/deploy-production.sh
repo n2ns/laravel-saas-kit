@@ -9,6 +9,8 @@ skip_migrate=0
 skip_reload=0
 skip_maintenance=0
 maintenance_started=0
+# Tells a later run that a failed deployment left the site in maintenance mode.
+maintenance_marker=storage/framework/cache/deploy-maintenance
 
 usage() {
     cat <<'USAGE'
@@ -25,10 +27,9 @@ Options:
 USAGE
 }
 
-restore_maintenance_mode() {
-    if [[ "$maintenance_started" == "1" ]]; then
-        php artisan up || true
-    fi
+report_failed_deployment() {
+    echo "Deployment failed. The site stays in maintenance mode so that a partial release is not served." >&2
+    echo "Fix the problem and run this script again, or run 'php artisan up' to bring the site back as it is." >&2
 }
 
 while [[ $# -gt 0 ]]; do
@@ -70,11 +71,18 @@ if [[ ! -f .env ]]; then
     exit 1
 fi
 
+if [[ -f "$maintenance_marker" ]]; then
+    maintenance_started=1
+fi
 if [[ "$skip_maintenance" != "1" && -d vendor ]]; then
     if php artisan down --render="errors::503" --retry=60; then
         maintenance_started=1
-        trap restore_maintenance_mode EXIT
+        touch "$maintenance_marker"
     fi
+fi
+
+if [[ "$maintenance_started" == "1" ]]; then
+    trap report_failed_deployment EXIT
 fi
 
 composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
@@ -106,5 +114,8 @@ if [[ "$skip_reload" != "1" ]]; then
     php artisan reload
 fi
 
-restore_maintenance_mode
+if [[ "$maintenance_started" == "1" ]]; then
+    php artisan up
+    rm -f "$maintenance_marker"
+fi
 trap - EXIT

@@ -39,10 +39,10 @@ class OrderResource extends Resource
             ->components([
                 Select::make('user_id')
                     ->relationship('user', 'name')
-                    ->required(),
+                    ->required(fn (string $operation): bool => $operation === 'create'),
                 Select::make('plan_id')
                     ->relationship('plan', 'name')
-                    ->required(),
+                    ->required(fn (string $operation): bool => $operation === 'create'),
                 Select::make('subscription_id')
                     ->relationship('subscription', 'id'),
                 Select::make('gateway_id')

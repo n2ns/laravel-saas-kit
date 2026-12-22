@@ -16,7 +16,7 @@ composer audit
 
 `composer test` runs `phpunit` with the package `phpunit.xml`. The suite in `tests/` boots the service provider through Orchestra Testbench and checks that:
 
-- the `saas-kit:install` command is registered;
+- the `saas-kit:install` command is registered, refuses to overwrite files without `--force`, and with `--force` replaces the skeleton and merges `composer.json`;
 - key template files are packaged, including `.env.example` and `.env.testing`;
 - `stubs/root/scripts/deploy-production.sh` runs `php artisan passport:ensure-social-client`;
 - the package `composer.json` exposes the `test` script and has no `version` field;
@@ -93,7 +93,7 @@ vite build succeeds
 `.github/workflows/ci.yml` runs on pushes to `main` and on pull requests, with PHP 8.3:
 
 - **Package checks:** `composer validate --strict`, `composer install`, `php -l` on every PHP file in `src`, `tests`, and `stubs/root`, then `./vendor/bin/phpunit`.
-- **Laravel install smoke:** creates a `laravel/laravel:^12.0` app, requires the checked-out kit through a path repository, and runs `saas-kit:install --force`. It then runs the backend steps above (`.env` setup, `migrate:fresh`, `ReferenceDataSeeder`, `passport:keys`, `route:list`, `about`, `composer test`, `php scripts/lint-php.php`) and `npm ci` / `npm run build` with Node.js 24.
+- **Laravel install smoke:** creates a `laravel/laravel:^12.0` app, requires the checked-out kit through a path repository, and runs `saas-kit:install --force`. It then runs the backend steps above (`.env` setup, `migrate:fresh`, `ReferenceDataSeeder`, `passport:keys`, `route:list`, `about`, `composer test`, `php scripts/lint-php.php`), the template tests again on PostgreSQL 18, and `npm ci` / `npm run build` with Node.js 24.
 
 CI does not run `composer audit`, `scripts/check-template-sync.sh`, or `passport:ensure-social-client --create`. Run those manually.
 

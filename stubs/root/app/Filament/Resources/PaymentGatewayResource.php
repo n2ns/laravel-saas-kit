@@ -81,7 +81,8 @@ class PaymentGatewayResource extends Resource
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->missingBulkProcessingFailureNotificationMessage('Payment gateways with orders cannot be deleted. Deactivate them instead.'),
                 ]),
             ]);
     }

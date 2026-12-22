@@ -239,7 +239,8 @@ Configure the webhook endpoint:
 https://example.com/stripe/webhook
 ```
 
-Send these events: `checkout.session.completed`, `charge.refunded`,
+Send these events: `checkout.session.completed`,
+`checkout.session.async_payment_succeeded`, `charge.refunded`,
 `customer.subscription.created`, `customer.subscription.updated`,
 `customer.subscription.deleted`, and `invoice.payment_succeeded`.
 

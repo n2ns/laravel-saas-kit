@@ -118,7 +118,9 @@ Route::post('/auth/google/one-tap', [WebAuthController::class, 'handleOneTap'])
     ->middleware('throttle:web-auth')
     ->name('auth.google.one-tap');
 Route::post('/logout', [WebAuthController::class, 'logout'])->name('logout')->middleware('auth');
-Route::post('/site-events', [SiteEventController::class, 'store'])->name('site-events.store');
+Route::post('/site-events', [SiteEventController::class, 'store'])
+    ->middleware('throttle:site-events')
+    ->name('site-events.store');
 
 Route::stripeWebhooks('stripe/webhook');
 

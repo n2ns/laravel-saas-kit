@@ -15,12 +15,19 @@ class TrackSiteVisit
 
     public function handle(Request $request, Closure $next): Response
     {
-        $response = $next($request);
+        // terminate() also runs when an earlier middleware answered, such as a redirect to login.
+        $request->attributes->set('track_site_visit', true);
 
-        if ($this->tracker->shouldTrackVisit($request, $response->getStatusCode())) {
+        return $next($request);
+    }
+
+    /**
+     * Runs after the response is sent, so tracking does not delay the page.
+     */
+    public function terminate(Request $request, Response $response): void
+    {
+        if ($request->attributes->get('track_site_visit') && $this->tracker->shouldTrackVisit($request, $response->getStatusCode())) {
             $this->tracker->trackVisit($request);
         }
-
-        return $response;
     }
 }

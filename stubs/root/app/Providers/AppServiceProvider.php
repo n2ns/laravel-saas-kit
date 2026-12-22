@@ -78,6 +78,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('web-auth', fn (Request $request) => Limit::perMinute(10)->by((string) $request->ip()));
         RateLimiter::for('web-auth-callback', fn (Request $request) => Limit::perMinute(30)->by((string) $request->ip()));
         RateLimiter::for('ott-login', fn (Request $request) => Limit::perMinute(20)->by((string) $request->ip()));
+        RateLimiter::for('site-events', fn (Request $request) => Limit::perMinute(120)->by((string) $request->ip()));
         RateLimiter::for('product-usage-track', fn (Request $request) => Limit::perMinute(60)->by((string) $request->ip()));
         RateLimiter::for('product-usage-read', fn (Request $request) => Limit::perMinute(30)->by((string) $request->ip()));
 

@@ -258,14 +258,14 @@ session once and redirects to a sanitized internal path.
 `api_keys` rows (created in Filament under **System Configuration > API Key**)
 authenticate the blog API through the `X-Api-Key` header (`api_key` middleware,
 `AuthenticateApiKey`). Keys are stored in plaintext, support expiry and
-revocation, and record `last_used_at`.
+revocation, and record `last_used_at`. Keys of banned users are rejected.
 
 ### Rate limiting
 
 Named limiters in `AppServiceProvider`: `api-auth` (20/min), `api-refresh`
 (60/min), `web-auth` (10/min), `web-auth-callback` (30/min), `ott-login`
-(20/min), `product-usage-track` (60/min), `product-usage-read` (30/min), all
-per IP.
+(20/min), `site-events` (120/min), `product-usage-track` (60/min),
+`product-usage-read` (30/min), all per IP.
 
 ## Stripe Billing and Credits
 
@@ -281,13 +281,23 @@ Built on Laravel Cashier and `spatie/laravel-stripe-webhooks`.
 
 - Monthly and yearly plans use subscription Checkout; lifetime plans and
   credit packs use one-time payment Checkout. Promotion codes are allowed.
-- Users with an active subscription for a product cannot buy another
-  subscription for it, but can buy credit packs.
+- A lifetime purchase creates a local `subscriptions` row without an end date
+  (`stripe_id` starts with `lifetime_`), so license checks treat it like an
+  active subscription. It has no subscription in Stripe.
+- Users with an active subscription or lifetime purchase for a product cannot
+  buy another subscription for it, but can buy credit packs.
 - Handled webhook events: `checkout.session.completed`,
+  `checkout.session.async_payment_succeeded` (delayed payment methods),
   `customer.subscription.created`, `customer.subscription.updated`,
   `customer.subscription.deleted`, `invoice.payment_succeeded` (renewals
   only), and `charge.refunded` (full or partial refunds; a full refund cancels
-  the subscription).
+  the subscription locally and in Stripe and withdraws unused credits).
+- Subscription creations and updates load the current subscription from Stripe,
+  so events may arrive late or out of order.
+- A webhook job that fails, for example because Stripe is unavailable, is
+  tried up to five times over about half an hour.
+- Orders are kept when their user or plan is deleted; a payment gateway with
+  orders cannot be deleted.
 - Fulfillment is idempotent: orders are unique per gateway and provider order
   ID. A new order sends `SubscriptionActivatedMail` (queued) and increments
   `auth_epoch`.
@@ -306,7 +316,7 @@ Built on Laravel Cashier and `spatie/laravel-stripe-webhooks`.
 
 Filament 5 panel at `/{ADMIN_PATH}` (default `admin`). Access requires
 `users.is_admin` or an email in `ADMIN_EMAILS` / `ADMIN_EMAIL`
-(`User::canAccessPanel()`).
+(`User::canAccessPanel()`). Banned users have no access.
 
 | Group | Entry | Notes |
 |---|---|---|
@@ -331,7 +341,7 @@ The panel also enables database notifications and includes
 ### Site analytics
 
 - `TrackSiteVisit` (web middleware) counts successful `GET` HTML requests to
-  named routes into `site_visit_daily_stats`, with unique visitors through
+  named routes, after the response is sent, into `site_visit_daily_stats`, with unique visitors through
   `site_visit_uniques` (daily hashed visitor key).
 - Recorded dimensions: date, locale, path, route and page type, catalog item
   or blog post, source type, referrer host, UTM source/medium/campaign, and
@@ -357,7 +367,7 @@ The panel also enables database notifications and includes
 Details: [DEPLOYMENT.md](../stubs/root/DEPLOYMENT.md) and
 [SCRIPTS.md](../stubs/root/SCRIPTS.md).
 
-- `scripts/deploy-production.sh`: maintenance mode, `composer install
+- `scripts/deploy-production.sh`: maintenance mode (kept when a step fails), `composer install
   --no-dev`, `npm ci` and `npm run build`, `storage:link`, `optimize:clear`,
   `migrate --force`, `passport:ensure-social-client`, optional
   `db:seed --class=ReferenceDataSeeder`, `optimize`, and `reload`. Options:
@@ -378,7 +388,8 @@ Details: [DEPLOYMENT.md](../stubs/root/DEPLOYMENT.md) and
   `php artisan database:restore-seed-data` (local/testing, or production with
   `--allow-production`) rebuild the database through `SeedDataSeeder`. Export
   and restore require MySQL, MariaDB, or PostgreSQL; restore seed data on the
-  same database type it was exported from.
+  same database type it was exported from. The export contains user data and
+  secrets; the template's `.gitignore` excludes it.
 - `spatie/laravel-backup` is configured in `config/backup.php`; a `google`
   filesystem disk (`GOOGLE_DRIVE_*`) is available for off-site storage.
 - Tests: PHPUnit feature tests in `tests/Feature` run on in-memory SQLite

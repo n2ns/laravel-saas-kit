@@ -39,3 +39,7 @@ Thumbs.db
 /database/database.sqlite
 
 /public/sitemap.xml
+
+# seed-data:export output: contains user data and secrets
+/database/seeders/data/manifest.json
+/database/seeders/data/tables/

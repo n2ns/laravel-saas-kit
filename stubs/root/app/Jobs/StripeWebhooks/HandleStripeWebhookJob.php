@@ -9,6 +9,11 @@ use Spatie\WebhookClient\Jobs\ProcessWebhookJob;
 
 class HandleStripeWebhookJob extends ProcessWebhookJob
 {
+    public int $tries = 5;
+
+    /** @var array<int, int> */
+    public array $backoff = [10, 60, 300, 1800];
+
     /**
      * The handle method will be called when the job is dispatched.
      */
@@ -26,6 +31,7 @@ class HandleStripeWebhookJob extends ProcessWebhookJob
         try {
             switch ($type) {
                 case 'checkout.session.completed':
+                case 'checkout.session.async_payment_succeeded': // delayed payment methods such as SEPA Direct Debit
                     $stripeService->fulfillCheckout($object['id']);
                     break;
 

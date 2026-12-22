@@ -13,7 +13,8 @@ class EditPaymentGateway extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            DeleteAction::make()
+                ->failureNotificationTitle('Payment gateways with orders cannot be deleted. Deactivate them instead.'),
         ];
     }
 }

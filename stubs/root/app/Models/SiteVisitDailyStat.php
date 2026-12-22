@@ -30,7 +30,7 @@ class SiteVisitDailyStat extends Model
     protected function casts(): array
     {
         return [
-            'visit_date' => 'date',
+            'visit_date' => 'date:Y-m-d',
             'views' => 'integer',
             'unique_visitors' => 'integer',
         ];

@@ -43,7 +43,6 @@ class ProductCatalogReader
             ->when($search, fn ($query, string $keyword) => $query->search($keyword))
             ->with($relations)
             ->withLocalizedTranslations($locale)
-            ->orderByRaw("CASE WHEN primary_group_code = 'concept_project' THEN 1 ELSE 0 END")
             ->orderBy('sort_order')
             ->orderBy('code')
             ->get();

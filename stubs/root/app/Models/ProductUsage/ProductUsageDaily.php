@@ -32,7 +32,7 @@ class ProductUsageDaily extends Model
      * The attributes that should be cast.
      */
     protected $casts = [
-        'date' => 'date',
+        'date' => 'date:Y-m-d',
         'event_count' => 'integer',
         'tokens_in_total' => 'integer',
         'tokens_out_total' => 'integer',
@@ -86,7 +86,7 @@ class ProductUsageDaily extends Model
         return $instance->newQuery()->createOrFirst(
             [
                 'user_id' => $userId,
-                'date' => today(),
+                'date' => today()->toDateString(),
             ],
             $defaults
         );

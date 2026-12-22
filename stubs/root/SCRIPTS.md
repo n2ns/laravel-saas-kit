@@ -10,8 +10,10 @@ code.
 When `vendor` already exists and `--skip-maintenance` is not passed, the script
 runs `php artisan down --render="errors::503" --retry=60` before updating
 dependencies. If `down` fails, the deployment continues without maintenance
-mode. When the script exits, including after a failed step, it runs
-`php artisan up` if it put the site into maintenance mode.
+mode. After the last step it runs `php artisan up`. When a step
+fails, the site stays in maintenance mode so that a partial release is not
+served: fix the problem and run the script again, or run `php artisan up` to
+bring the site back as it is.
 
 Steps:
 
@@ -166,6 +168,7 @@ connection; restore seed data on the same database type it was exported from.
 `SeedDataSeeder` reads from
 `database/seeders/data` (override with `DATABASE_SEED_DATA_PATH`). It expects
 exported table data there, so run `seed-data:export` before using the restore
-commands.
+commands. The export contains user data and secrets (password hashes, API keys,
+OAuth clients); `.gitignore` excludes it from the default directory.
 
 None of these commands are scheduled by default.

@@ -18,6 +18,9 @@ class Subscription extends CashierSubscription
 
     public const STATUS_CANCELLED = 'canceled'; // Stripe uses 'canceled'
 
+    /** Prefix of `stripe_id` for lifetime purchases, which have no Stripe subscription. */
+    public const LIFETIME_ID_PREFIX = 'lifetime_';
+
     /**
      * @return array<int, string>
      */

@@ -180,8 +180,10 @@ The script changes to the project root itself and requires `.env` to exist.
 When `vendor` already exists and `--skip-maintenance` is not passed, it runs
 `php artisan down --render="errors::503" --retry=60` before updating
 dependencies. If that command fails, the deployment continues without
-maintenance mode. When the script exits, including after a failed step, it runs
-`php artisan up` if it put the site into maintenance mode.
+maintenance mode. After the last step it runs `php artisan up`. When a step
+fails, the site stays in maintenance mode so that a partial release is not
+served: fix the problem and run the script again, or run `php artisan up` to
+bring the site back as it is.
 
 The script runs:
 
@@ -280,9 +282,10 @@ Configure Stripe with:
 - A webhook endpoint pointing to `https://example.com/stripe/webhook`.
 - The webhook signing secret in `STRIPE_WEBHOOK_SECRET`.
 - Webhook events handled by the site: `checkout.session.completed`,
-  `charge.refunded`, `customer.subscription.created`,
+  `checkout.session.async_payment_succeeded`, `charge.refunded`, `customer.subscription.created`,
   `customer.subscription.updated`, `customer.subscription.deleted`, and
-  `invoice.payment_succeeded`.
+  `invoice.payment_succeeded`. Endpoints on current and older Stripe API
+  versions both work.
 - Optionally, a Customer Portal configuration ID in
   `STRIPE_PORTAL_CONFIGURATION`. When it is empty, Stripe's default portal
   configuration is used.

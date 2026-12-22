@@ -39,8 +39,8 @@ class SiteAnalyticsTracker
     {
         $locale = app()->getLocale();
         $visitDate = now()->toDateString();
-        $source = $this->sourceFromRequest($request);
         $countryCode = $this->countryCodeFromRequest($request);
+        $source = $this->sourceFromRequest($request, $countryCode);
         $visitorHash = $this->visitorHash($request, $visitDate);
         $context = $this->pageContext($request);
         $path = '/'.ltrim($request->path(), '/');
@@ -67,8 +67,6 @@ class SiteAnalyticsTracker
                     'utm_campaign' => $source['utm_campaign'],
                 ]);
 
-                $daily->increment('views');
-
                 $inserted = SiteVisitUnique::query()->insertOrIgnore([
                     'visit_date' => $visitDate,
                     'locale' => $locale,
@@ -79,9 +77,10 @@ class SiteAnalyticsTracker
                     'updated_at' => now(),
                 ]);
 
-                if ($inserted > 0) {
-                    $daily->increment('unique_visitors');
-                }
+                SiteVisitDailyStat::query()->whereKey($daily->id)->incrementEach([
+                    'views' => 1,
+                    'unique_visitors' => $inserted,
+                ]);
             });
         } catch (Throwable $exception) {
             Log::warning('Site visit tracking failed.', [
@@ -125,8 +124,6 @@ class SiteAnalyticsTracker
                     'blog_post_id' => $context['blog_post_id'],
                 ]);
 
-                $daily->increment('events');
-
                 $inserted = SiteEventUnique::query()->insertOrIgnore([
                     'event_date' => $eventDate,
                     'locale' => $locale,
@@ -136,9 +133,10 @@ class SiteAnalyticsTracker
                     'updated_at' => now(),
                 ]);
 
-                if ($inserted > 0) {
-                    $daily->increment('unique_visitors');
-                }
+                SiteEventDailyStat::query()->whereKey($daily->id)->incrementEach([
+                    'events' => 1,
+                    'unique_visitors' => $inserted,
+                ]);
             });
         } catch (Throwable $exception) {
             Log::warning('Site event tracking failed.', [
@@ -247,7 +245,7 @@ class SiteAnalyticsTracker
      *     utm_campaign: string|null
      * }
      */
-    private function sourceFromRequest(Request $request): array
+    private function sourceFromRequest(Request $request, ?string $countryCode): array
     {
         $utmSource = $this->queryString($request, 'utm_source', 100);
         $utmMedium = $this->queryString($request, 'utm_medium', 100);
@@ -263,12 +261,14 @@ class SiteAnalyticsTracker
             default => 'referral',
         };
 
+        // The country is part of the key, so each country gets its own daily row.
         $sourceKey = hash('sha256', json_encode([
             'source_type' => $sourceType,
             'referrer_host' => $referrerHost,
             'utm_source' => $utmSource,
             'utm_medium' => $utmMedium,
             'utm_campaign' => $utmCampaign,
+            ...($countryCode !== null ? ['country_code' => $countryCode] : []),
         ], JSON_THROW_ON_ERROR));
 
         return [
@@ -333,21 +333,13 @@ class SiteAnalyticsTracker
 
     private function isSearchHost(string $host): bool
     {
-        return Str::contains($host, [
-            'google.',
-            'bing.com',
-            'duckduckgo.com',
-            'yahoo.',
-            'yandex.',
-            'baidu.',
-            'naver.',
-            'sogou.',
-        ]);
+        return preg_match('/(^|\.)(google|yahoo|yandex|baidu|naver|sogou)\./', $host) === 1
+            || $this->hostMatches($host, ['bing.com', 'duckduckgo.com']);
     }
 
     private function isSocialHost(string $host): bool
     {
-        return Str::contains($host, [
+        return $this->hostMatches($host, [
             'facebook.com',
             'instagram.com',
             'linkedin.com',
@@ -359,6 +351,20 @@ class SiteAnalyticsTracker
             'youtube.com',
             'tiktok.com',
         ]);
+    }
+
+    /**
+     * @param  array<int, string>  $domains
+     */
+    private function hostMatches(string $host, array $domains): bool
+    {
+        foreach ($domains as $domain) {
+            if ($host === $domain || str_ends_with($host, '.'.$domain)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function isBot(Request $request): bool
