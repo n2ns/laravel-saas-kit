@@ -1,15 +1,27 @@
 # Laravel SaaS Kit
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/n2ns/laravel-saas-kit.svg)](https://packagist.org/packages/n2ns/laravel-saas-kit)
-[![Total Downloads](https://img.shields.io/packagist/dt/n2ns/laravel-saas-kit.svg)](https://packagist.org/packages/n2ns/laravel-saas-kit)
-[![CI](https://img.shields.io/github/actions/workflow/status/n2ns/laravel-saas-kit/ci.yml?branch=main&label=CI)](https://github.com/n2ns/laravel-saas-kit/actions/workflows/ci.yml)
-[![license](https://img.shields.io/github/license/n2ns/laravel-saas-kit)](https://github.com/n2ns/laravel-saas-kit/blob/main/LICENSE)
-[![PHP Version](https://img.shields.io/badge/PHP-%3E%3D%208.3-8892bf.svg)](https://www.php.net)
-[![Laravel Version Support](https://img.shields.io/badge/Laravel-12-red)](https://laravel.com)
+Build a product site in a **fresh Laravel 12 application**. The kit copies marketing pages, a product catalog, Google sign-in, Stripe billing, a blog, analytics and an admin panel into your project. You edit the copied files directly.
 
-Launch a complete SaaS or product website on Laravel 12 in minutes.
+[![Packagist](https://img.shields.io/packagist/v/n2ns/laravel-saas-kit?style=flat&label=Packagist&color=007ec6)](https://packagist.org/packages/n2ns/laravel-saas-kit)
+[![Downloads](https://img.shields.io/packagist/dt/n2ns/laravel-saas-kit?style=flat&label=Downloads&color=2ea44f)](https://packagist.org/packages/n2ns/laravel-saas-kit)
+[![CI](https://img.shields.io/github/actions/workflow/status/n2ns/laravel-saas-kit/ci.yml?branch=main&style=flat&label=CI)](https://github.com/n2ns/laravel-saas-kit/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/n2ns/laravel-saas-kit?style=flat&label=License&color=64748b)](https://github.com/n2ns/laravel-saas-kit/blob/main/LICENSE)
+[![Stars](https://img.shields.io/github/stars/n2ns/laravel-saas-kit?style=flat&label=Stars&color=e3b341&logo=github)](#-star-history)
 
-Laravel SaaS Kit installs a ready-to-run product site into a fresh Laravel 12 app: marketing pages, product catalog and pricing, Google sign-in, Stripe billing, a blog, an admin panel, and visitor analytics. You get the full source code, so you can change anything to fit your product.
+[Run the starter site](#quick-start) · [Installation guide](docs/INSTALLATION.md) · [Updating an existing site](docs/TEMPLATE_MAINTENANCE.md#updating-existing-product-sites)
+
+![Starter site homepage with pricing and blog links](docs/images/home.png)
+
+<details>
+<summary>Explore the catalog, customer dashboard and admin panel with sample data</summary>
+
+![Starter product in the catalog](docs/images/products.png)
+
+![Customer dashboard showing a sample subscription, credits and orders](docs/images/customer.png)
+
+![Admin operations dashboard with sample revenue and recent activity](docs/images/admin.png)
+
+</details>
 
 ## What You Get
 
@@ -29,12 +41,17 @@ See [Features](docs/FEATURES.md) for the technical details of each area.
 
 ## Requirements
 
-- PHP 8.3 or newer and Composer 2
+- PHP `^8.3` and Composer 2
 - Node.js 24 and npm
-- A fresh Laravel 12 application
+- A fresh Laravel 12 application (`laravel/framework` `^12.78.0`)
 - MySQL, MariaDB, or PostgreSQL for production (SQLite works for local testing)
 
 ## Quick Start
+
+> [!WARNING]
+> Use a new project and a disposable local database. The installer replaces application files, the copy step overwrites `.env`, and `migrate:fresh` drops every table on the configured connection. Check the database connection before running migrations.
+
+Create the project and set up the kit's default SQLite environment.
 
 ```bash
 composer create-project laravel/laravel:^12.0 my-site
@@ -43,19 +60,27 @@ cd my-site
 composer require n2ns/laravel-saas-kit
 php artisan saas-kit:install --force
 composer dump-autoload
+cp .env.example .env
+php artisan key:generate
+```
 
+After confirming that Laravel is using the new local database, seed the catalog and build the frontend.
+
+```bash
 php artisan migrate:fresh --force
 php artisan db:seed --class=ReferenceDataSeeder --force
 php artisan passport:keys --force
-php artisan passport:ensure-social-client --create
 
 npm install
 npm run build
+php artisan serve
 ```
 
-Run these commands only in a brand-new Laravel app: `--force` replaces Laravel's default application files, and `migrate:fresh` drops all existing tables. The seeder adds a starter product and plans that you can edit in the admin panel.
+Open the URL printed by Artisan and visit `/products`. The English catalog should show **Starter Product**.
 
-Next, configure your app URL, Google, Stripe, and mail settings in `.env`. The [Installation guide](docs/INSTALLATION.md) walks through every step, and the installed site's `NEW_SITE_CHECKLIST.md` covers launching your own product.
+Before launch, replace the sample content and configure your URL, Google sign-in, Stripe and mail in [Environment Setup](docs/INSTALLATION.md#environment-setup). For external client login, follow [API Google Authentication](docs/API_AUTH.md) to create and configure the Passport client. The installed site's `NEW_SITE_CHECKLIST.md` covers the remaining launch steps.
+
+⭐ If the starter site saved you setup time, [star Laravel SaaS Kit on GitHub](https://github.com/n2ns/laravel-saas-kit).
 
 ## Documentation
 
@@ -69,9 +94,19 @@ Next, configure your app URL, Google, Stripe, and mail settings in `.env`. The [
 
 The installed site also includes its own guides: `README.md`, `NEW_SITE_CHECKLIST.md`, `DEPLOYMENT.md`, `SCRIPTS.md`, `API_AUTH.md`, and `BLOG_GUIDELINES.md`.
 
-## Optional: AI-Assisted Publishing
+## More from N2NS Lab
 
-If you want AI assistants to draft and publish blog posts for your site, consider [`n2ns/laravel-post2site`](https://github.com/n2ns/laravel-post2site). Together with the [`n2n-post2site`](https://github.com/n2ns/n2n-post2site) MCP bridge, it lets an AI client prepare, preview, and publish content to a Laravel 12+ site after your explicit confirmation. It is a separate project and is not required by this kit; follow its documentation to connect it to your site.
+- [Laravel Post2Site](https://github.com/n2ns/laravel-post2site) — Use this optional Laravel adapter with [n2n-post2site](https://github.com/n2ns/n2n-post2site) to preview drafts and confirm publication through MCP.
+- [Laravel Site Stats](https://github.com/n2ns/laravel-site-stats) — Track visits and events for one or more sites in your own Laravel database.
+
+## ⭐ Star History
+
+<a href="https://www.star-history.com/#n2ns/laravel-saas-kit&amp;Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=n2ns/laravel-saas-kit&amp;type=Date&amp;theme=dark">
+    <img src="https://api.star-history.com/svg?repos=n2ns/laravel-saas-kit&amp;type=Date" alt="Laravel SaaS Kit Star History" width="100%">
+  </picture>
+</a>
 
 ## License
 
